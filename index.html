@@ -1,213 +1,684 @@
 <!DOCTYPE html>
-<html lang=
- .....
-"es">
+<html lang="es">
 <head>
-<meta charset=
-"UTF-8">
-<meta name=
-"viewport" content=
-"width=device-width, initial-scale=1">
-<!-- Cambia este título por el de tu proyecto -->
-<title>Título de mi proyecto</title>
-<link rel=
-"preconnect" href=
-"https://fonts.googleapis.com">
-<link rel=
-"preconnect" href=
-"https://fonts.gstatic.com" crossorigin>
-<link href=
-"https://fonts.googleapis.com/css2?
-family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,7
-00&display=swap" rel=
-"stylesheet">
-<!-- =========================================================
-ESTILOS. No hace falta tocar nada de esta parte.
-========================================================= -->
-<style>
-:root {
---fondo: #EEF2EC;
---superficie: #FFFFFF;
---texto: #1F3A4D;
---texto-suave: #4F6573;
---acento: #2F7D6D;
---borde: #C9D6CF;
-color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-:root {
---fondo: #142630;
---superficie: #1C3240;
---texto: #E6EEEA;
---texto-suave: #A9BCC4;
---acento: #6CC3AE;
---borde: #2E4A57;
-color-scheme: dark;
-}
-}
-* { box-sizing: border-box; }
-body {
-margin: 0;
-background: var(--fondo);
-color: var(--texto);
-font-family: "Atkinson Hyperlegible"
-font-size: 1.125rem;
-line-height: 1.6;
-, Verdana, sans-serif;
-}
-header, main, footer {
-max-width: 60rem;
-margin: 0 auto;
-padding: 0 1.25rem;
-}
-header { padding-top: 3rem; }
-h1, h2 {
-font-family: "Literata"
-line-height: 1.2;
-margin: 0 0 0.5rem;
-, Georgia, serif;
-}
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
-h2 { font-size: 1.6rem; color: var(--acento); }
-.subtitulo {
-color: var(--texto-suave);
-max-width: 40rem;
-margin: 0 0 2rem;
-}
-section { margin: 3.5rem 0; }
-section > p { max-width: 40rem; }
-img { max-width: 100%; display: block; }
-/* PASO 3: imagen de cabecera */
-.imagen-cabecera {
-width: 100%;
-aspect-ratio: 16 / 9;
-object-fit: cover;
-border-radius: 1.25rem;
-}
-/* PASO 4: galería */
-.galeria {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-gap: 1.5rem;
-}
-.galeria figure {
-margin: 0;
-background: var(--superficie);
-border: 1px solid var(--borde);
-border-radius: 0.75rem;
-overflow: hidden;
-}
-.galeria img {
-width: 100%;
-aspect-ratio: 4 / 3;
-object-fit: cover;
-}
-.galeria figcaption {
-padding: 0.75rem 1rem 1rem;
-font-size: 0.95rem;
-color: var(--texto-suave);
-}
-/* PASO 6: vídeo */
-.video-contenedor {
-position: relative;
-width: 100%;
-aspect-ratio: 16 / 9;
-border-radius: 0.75rem;
-overflow: hidden;
-background: #000;
-}
-.video-contenedor iframe {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-border: 0;
-}
-/* Aviso que se ve mientras una zona está vacía */
-.zona:not(:has(*)) {
-border: 2px dashed var(--borde);
-border-radius: 0.75rem;
-padding: 2.5rem 1rem;
-text-align: center;
-color: var(--texto-suave);
-}
-.zona:not(:has(*))::before { content: attr(data-aviso); }
-footer {
-padding-top: 2rem;
-padding-bottom: 3rem;
-border-top: 1px solid var(--borde);
-color: var(--texto-suave);
-font-size: 0.95rem;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff3b8d">
+  <title>Gráficas HTML - Datos sociales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff3b8d;
+      --pink-dark: #c91d67;
+      --pink-deep: #8f124e;
+      --pink-soft: #fff0f6;
+      --ink: #4a1830;
+      --cream: #fffafb;
+      --white: #ffffff;
+      --line: #f6b8d2;
+      --muted: #80566a;
+      --shadow: 0 20px 60px rgba(201, 29, 103, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(255, 59, 141, 0.12), transparent 24rem),
+        var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+    button, select { font: inherit; }
+
+    .topbar {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(201, 29, 103, 0.1);
+      background: rgba(255, 250, 251, 0.92);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--pink-deep);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--pink);
+      box-shadow: 0 8px 20px rgba(255, 59, 141, 0.25);
+    }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--pink-dark); }
+
+    main { overflow: hidden; }
+    .hero {
+      width: min(1180px, calc(100% - 40px));
+      min-height: 530px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 50px;
+      padding: 64px 0 48px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pink-dark);
+      background: var(--pink-soft);
+      border: 1px solid #ffd0e2;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 5px rgba(255, 59, 141, 0.11);
+    }
+    h1 {
+      max-width: 650px;
+      margin: 22px 0 18px;
+      color: var(--pink-deep);
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(4rem, 8vw, 7.4rem);
+      font-weight: 400;
+      line-height: 0.86;
+      letter-spacing: -0.055em;
+    }
+    h1 em { color: var(--pink); font-style: italic; }
+    .hero-copy {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
+    .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary {
+      color: white;
+      background: var(--pink);
+      box-shadow: 0 12px 28px rgba(255, 59, 141, 0.28);
+    }
+    .button-secondary { color: var(--pink-dark); background: var(--pink-soft); }
+
+    .hero-art {
+      position: relative;
+      height: 390px;
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 22px -20px -16px 35px;
+      border: 2px solid var(--pink);
+      border-radius: 46% 54% 48% 52%;
+      transform: rotate(7deg);
+      opacity: 0.35;
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0 20px 15px 0;
+      overflow: hidden;
+      border-radius: 48% 52% 46% 54% / 56% 44% 56% 44%;
+      background: var(--pink-soft);
+      box-shadow: var(--shadow);
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.75) sepia(0.08) hue-rotate(300deg);
+    }
+    .float-card {
+      position: absolute;
+      right: -10px;
+      bottom: 18px;
+      min-width: 180px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 40px rgba(143, 18, 78, 0.16);
+    }
+    .float-card span { display: block; color: var(--muted); font-size: 0.75rem; }
+    .float-card strong { color: var(--pink-dark); font-size: 1.5rem; }
+
+    .dashboard {
+      border-top: 1px solid rgba(201, 29, 103, 0.08);
+      background: rgba(255, 240, 246, 0.52);
+      padding: 52px 0 80px;
+    }
+    .dashboard-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      margin: 6px 0 0;
+      color: var(--pink-deep);
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+    .section-kicker {
+      color: var(--pink);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .filters { display: flex; gap: 10px; }
+    .filter {
+      position: relative;
+    }
+    .filter select {
+      min-width: 180px;
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 38px 11px 15px;
+      color: var(--pink-deep);
+      background: white;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter::after {
+      content: "⌄";
+      position: absolute;
+      right: 15px;
+      top: 8px;
+      color: var(--pink);
+      pointer-events: none;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      min-height: 112px;
+      padding: 18px 20px;
+      border: 1px solid rgba(246, 184, 210, 0.72);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+    .stat-label { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+    .stat-value {
+      margin-top: 8px;
+      color: var(--pink-dark);
+      font-family: "DM Serif Display", serif;
+      font-size: 2.35rem;
+      line-height: 1;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 14px;
+    }
+    .chart-card {
+      min-height: 380px;
+      border: 1px solid rgba(246, 184, 210, 0.72);
+      border-radius: 24px;
+      background: white;
+      padding: 22px;
+      box-shadow: 0 14px 40px rgba(201, 29, 103, 0.06);
+    }
+    .chart-card h3 { margin: 0; color: var(--pink-deep); font-size: 1rem; }
+    .chart-subtitle { margin: 4px 0 12px; color: var(--muted); font-size: 0.78rem; }
+    .chart-wrap { position: relative; height: 300px; }
+    canvas { width: 100%; height: 100%; display: block; }
+
+    .loading {
+      display: grid;
+      place-items: center;
+      min-height: 320px;
+      color: var(--pink-dark);
+      font-weight: 800;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 12px;
+      border: 4px solid #ffd0e2;
+      border-top-color: var(--pink);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error {
+      display: none;
+      margin: 14px 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: #861747;
+      background: #ffe1ed;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(201, 29, 103, 0.1);
+      background: white;
+    }
+    .footer-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 44px; }
+      .hero-art { display: none; }
+      h1 { font-size: clamp(4rem, 18vw, 6.5rem); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .charts { grid-template-columns: 1fr; }
+      .chart-card { min-height: 360px; }
+    }
+    @media (max-width: 620px) {
+      .nav { width: calc(100% - 28px); }
+      .nav-links { display: none; }
+      .hero, .dashboard-inner, .footer-inner { width: calc(100% - 28px); }
+      .hero { min-height: 480px; }
+      h1 { font-size: 4.1rem; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .filters { width: 100%; }
+      .filter, .filter select { width: 100%; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 100px; padding: 15px; }
+      .footer-inner { min-height: 100px; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<!-- Cambia este título por el de tu proyecto -->
-<h1>Todos tenemos oportunidades</h1>
-<p class=
-"subtitulo">Un proyecto para ayudar a las personas que lo necesitan</p>
-<div class=
-"zona" data-aviso="Aquí aparecerá tu imagen de cabecera (paso 3)">
-<!-- PASO 3: CABECERA ============================ INICIO -->
-  <img class="imagen-cabecera" src="img/cabecera.jpg" alt="Personas de distintas edades colaborando y ayudandose en una actividad comunitaria"> 
-<!-- PASO 3: CABECERA =============================== FIN -->
-</div>
-</header>
-<main>
-<section id=
-"galeria">
-<h2>Galería</h2>
-<!-- Cambia este párrafo: explica qué muestran tus imágenes -->
-<p>La solidaridad y la unión de personas en un espacio comunitario. El amor de las personas lo puede todo!!</p>
-<div class=
-"zona" data-aviso=
-"Aquí aparecerá tu galería de tres imágenes (paso
-4)">
-<!-- PASO 4: GALERÍA ============================= INICIO -->
- <div class="galeria">
-  <figure>
-    <img src="img/galeria1.jpg" alt="ESCRIBE AQUÍ QUÉ APARECE EN LA PRIMERA IMAGEN">
-    <figcaption>Personas colaborando en una actividad comunitaria. Imagen generada con Gemini (IA) </figcaption>
-  </figure>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        Gráficas HTML
+      </div>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#datos">Datos</a>
+      </div>
+    </nav>
+  </header>
 
-  <figure>
-    <img src="img/galeria2.jpg" alt="ESCRIBE AQUÍ QUÉ APARECE EN LA SEGUNDA IMAGEN">
-    <figcaption>Personas de distintas edades participando en un taller. Imagen generada con Gemini (IA) </figcaption>
-  </figure>
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">Visualización activa</div>
+        <h1>Datos con <em>alma.</em></h1>
+        <p class="hero-copy">Una lectura clara y dinámica de la situación laboral, la edad y la distribución por población.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#datos">Explorar datos</a>
+          <a class="button button-secondary" id="refresh" href="#datos">Actualizar</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-image">
+          <img src="img/cabecera.jpg" alt="">
+        </div>
+        <div class="float-card">
+          <span>Registros disponibles</span>
+          <strong id="hero-count">—</strong>
+        </div>
+      </div>
+    </section>
 
-  <figure>
-    <img src="img/galeria3.jpg" alt="ESCRIBE AQUÍ QUÉ APARECE EN LA TERCERA IMAGEN">
-    <figcaption>Personas ayúdandose y colaborando en su barrio. Imagen generada con Gemini (IA) </figcaption>
-  </figure>
-</div>
-<!-- PASO 4: GALERÍA ================================ FIN -->
-</div>
-</section>
-<section id=
-"video">
-<h2>Vídeo de presentación</h2>
-<p>En este vídeo te contamos el proyecto en menos de un minuto y medio.</p>
-<div class=
-"zona" data-aviso=
-"Aquí aparecerá tu vídeo (paso 6)">
-<!-- PASO 6: VÍDEO =============================== INICIO -->
- <iframe
-  src="https://drive.google.com/file/d/1hT29Az_QuSnLgYMce5a_5xaId1xmCr0GqUlc8XIiMw8/preview"
-  width="100%"
-  height="480"
-  allow="autoplay"
-  allowfullscreen>
-</iframe>
-<!-- PASO 6: VÍDEO ================================== FIN -->
-</div>
-</section>
-<!-- Otros días añadiremos aquí más secciones de la web -->
-</main>
-<footer>
-Cádiz...
-<p>Proyecto de la asignatura Informática para el Trabajo Social · Universidad de
-Las imágenes de esta web se han generado con Gemini (IA).</p>
-</footer>
+    <section class="dashboard" id="datos">
+      <div class="dashboard-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Panel de información</div>
+            <h2>El panorama en cifras</h2>
+          </div>
+          <div class="filters" aria-label="Filtros">
+            <label class="filter">
+              <select id="city-filter" aria-label="Filtrar por población">
+                <option value="Todas">Todas las poblaciones</option>
+              </select>
+            </label>
+            <label class="filter">
+              <select id="status-filter" aria-label="Filtrar por situación laboral">
+                <option value="Todas">Todas las situaciones</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="error" id="error" role="alert"></div>
+
+        <div id="loading" class="loading">
+          <div><div class="spinner"></div>Cargando datos...</div>
+        </div>
+
+        <div id="content" hidden>
+          <div class="stats">
+            <article class="stat"><div class="stat-label">Registros</div><div class="stat-value" id="stat-total">0</div></article>
+            <article class="stat"><div class="stat-label">Edad media</div><div class="stat-value" id="stat-age">0</div></article>
+            <article class="stat"><div class="stat-label">Poblaciones</div><div class="stat-value" id="stat-cities">0</div></article>
+            <article class="stat"><div class="stat-label">Situaciones</div><div class="stat-value" id="stat-status">0</div></article>
+          </div>
+
+          <div class="charts">
+            <article class="chart-card">
+              <h3>Situación laboral</h3>
+              <p class="chart-subtitle">Distribución de los registros seleccionados</p>
+              <div class="chart-wrap"><canvas id="bar-chart" aria-label="Gráfico de barras de situación laboral"></canvas></div>
+            </article>
+            <article class="chart-card">
+              <h3>Rango de edad</h3>
+              <p class="chart-subtitle">Personas por grupo de edad</p>
+              <div class="chart-wrap"><canvas id="age-chart" aria-label="Gráfico de edades"></canvas></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Gráficas HTML</strong>
+      <span>Datos obtenidos desde Google Sheets</span>
+    </div>
+  </footer>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6zpDUTtY3XdJngZQb-aV8Fa7mKTEHh-zMaDOewCJDqsK931dH-ikzJnQfjduBk0GejCTnZpX91vZQ/pub?gid=1560081109&single=true&output=csv";
+    const pinkPalette = ["#ff3b8d", "#c91d67", "#ef769f", "#8f124e", "#ff9dc3", "#d94b82"];
+    let records = [];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let value = "";
+      let quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (char === '"' && text[i + 1] === '"' && quoted) { value += '"'; i++; }
+        else if (char === '"') quoted = !quoted;
+        else if (char === "," && !quoted) { row.push(value.trim()); value = ""; }
+        else if ((char === "\n" || char === "\r") && !quoted) {
+          if (char === "\r" && text[i + 1] === "\n") i++;
+          row.push(value.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          value = "";
+        } else value += char;
+      }
+      if (value || row.length) { row.push(value.trim()); rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows.shift();
+      return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] || ""])));
+    }
+
+    function normalizeStatus(status) {
+      const s = status.toLowerCase();
+      if (s.startsWith("desemple")) return "Desempleo";
+      if (s.startsWith("jubil")) return "Jubilación";
+      if (s.startsWith("estudi")) return "Estudiante";
+      if (s.startsWith("activ")) return "Activo";
+      return status;
+    }
+
+    function countBy(items, key) {
+      const counts = new Map();
+      items.forEach(item => {
+        const label = key === "situation" ? normalizeStatus(item[key]) : item[key];
+        counts.set(label, (counts.get(label) || 0) + 1);
+      });
+      return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    function setupCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, width: rect.width, height: rect.height };
+    }
+
+    function roundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, width, height, radius);
+    }
+
+    function drawBarChart(items) {
+      const canvas = document.getElementById("bar-chart");
+      const { ctx, width, height } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+      const data = countBy(items, "situation");
+      if (!data.length) return;
+      const pad = { top: 12, right: 12, bottom: 42, left: 48 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const max = Math.max(...data.map(([, value]) => value), 1);
+
+      ctx.font = '600 11px "DM Sans", sans-serif';
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#80566a";
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + chartH - (chartH * i / 4);
+        const value = Math.round(max * i / 4);
+        ctx.strokeStyle = "#f4d9e5";
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(value, pad.left - 10, y);
+      }
+
+      const slot = chartW / data.length;
+      const barW = Math.min(58, slot * 0.58);
+      data.forEach(([label, value], index) => {
+        const barH = value / max * chartH;
+        const x = pad.left + slot * index + (slot - barW) / 2;
+        const y = pad.top + chartH - barH;
+        const gradient = ctx.createLinearGradient(0, y, 0, y + barH);
+        gradient.addColorStop(0, pinkPalette[index % pinkPalette.length]);
+        gradient.addColorStop(1, "#ff82b1");
+        ctx.fillStyle = gradient;
+        roundedRect(ctx, x, y, barW, barH, [10, 10, 3, 3]);
+        ctx.fill();
+        ctx.fillStyle = "#8f124e";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.font = '800 12px "DM Sans", sans-serif';
+        ctx.fillText(value, x + barW / 2, y - 7);
+        ctx.fillStyle = "#80566a";
+        ctx.textBaseline = "top";
+        ctx.font = '700 10px "DM Sans", sans-serif';
+        const lines = label.length > 10 ? [label.slice(0, 9), label.slice(9)] : [label];
+        lines.forEach((line, lineIndex) => ctx.fillText(line, x + barW / 2, height - pad.bottom + 8 + lineIndex * 12));
+      });
+    }
+
+    function drawAgeChart(items) {
+      const canvas = document.getElementById("age-chart");
+      const { ctx, width, height } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+      const groups = [
+        ["10-19", 10, 19], ["20-29", 20, 29], ["30-39", 30, 39],
+        ["40-49", 40, 49], ["50-59", 50, 59], ["60+", 60, 999]
+      ];
+      const values = groups.map(([, min, max]) => items.filter(item => {
+        const age = Number(item.age);
+        return age >= min && age <= max;
+      }).length);
+      const pad = { top: 18, right: 10, bottom: 34, left: 38 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const max = Math.max(...values, 1);
+
+      ctx.strokeStyle = "#f4d9e5";
+      ctx.lineWidth = 1;
+      ctx.font = '600 10px "DM Sans", sans-serif';
+      ctx.fillStyle = "#80566a";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + chartH - chartH * i / 4;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(Math.round(max * i / 4), pad.left - 8, y);
+      }
+
+      const slot = chartW / values.length;
+      const barW = Math.min(30, slot * 0.52);
+      values.forEach((value, index) => {
+        const barH = value / max * chartH;
+        const x = pad.left + slot * index + (slot - barW) / 2;
+        const y = pad.top + chartH - barH;
+        ctx.fillStyle = index % 2 ? "#ff82b1" : "#ff3b8d";
+        roundedRect(ctx, x, y, barW, barH, [7, 7, 2, 2]);
+        ctx.fill();
+        ctx.fillStyle = "#80566a";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(groups[index][0], x + barW / 2, height - pad.bottom + 9);
+      });
+    }
+
+    function getFiltered() {
+      const city = document.getElementById("city-filter").value;
+      const status = document.getElementById("status-filter").value;
+      return records.filter(item =>
+        (city === "Todas" || item.Población === city) &&
+        (status === "Todas" || normalizeStatus(item["Situación laboral"]) === status)
+      );
+    }
+
+    function updateDashboard() {
+      const filtered = getFiltered();
+      document.getElementById("stat-total").textContent = filtered.length;
+      document.getElementById("hero-count").textContent = filtered.length;
+      const ages = filtered.map(item => Number(item.Edad)).filter(Number.isFinite);
+      const average = ages.length ? Math.round(ages.reduce((sum, age) => sum + age, 0) / ages.length) : 0;
+      document.getElementById("stat-age").textContent = average ? `${average} años` : "—";
+      document.getElementById("stat-cities").textContent = new Set(filtered.map(item => item.Población).filter(Boolean)).size;
+      document.getElementById("stat-status").textContent = new Set(filtered.map(item => normalizeStatus(item["Situación laboral"]))).size;
+      drawBarChart(filtered);
+      drawAgeChart(filtered);
+    }
+
+    function populateFilters() {
+      const cityFilter = document.getElementById("city-filter");
+      const statusFilter = document.getElementById("status-filter");
+      [...new Set(records.map(item => item.Población).filter(Boolean))].sort().forEach(city => {
+        cityFilter.add(new Option(city, city));
+      });
+      [...new Set(records.map(item => normalizeStatus(item["Situación laboral"])).filter(Boolean))].sort().forEach(status => {
+        statusFilter.add(new Option(status, status));
+      });
+    }
+
+    async function loadData() {
+      const loading = document.getElementById("loading");
+      const content = document.getElementById("content");
+      const error = document.getElementById("error");
+      loading.hidden = false;
+      content.hidden = true;
+      error.style.display = "none";
+      try {
+        const response = await fetch(CSV_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`No se pudo cargar el archivo (${response.status})`);
+        const parsed = parseCSV(await response.text());
+        if (!parsed.length) throw new Error("El archivo no contiene registros");
+        records = parsed.map(row => ({
+          code: row.Código,
+          age: Number(row.Edad),
+          Edad: Number(row.Edad),
+          Población: row.Población,
+          "Situación laboral": row["Situación laboral"],
+          situation: row["Situación laboral"]
+        }));
+        populateFilters();
+        loading.hidden = true;
+        content.hidden = false;
+        updateDashboard();
+      } catch (err) {
+        loading.hidden = true;
+        error.textContent = `No se pudieron cargar los datos: ${err.message}`;
+        error.style.display = "block";
+      }
+    }
+
+    document.getElementById("city-filter").addEventListener("change", updateDashboard);
+    document.getElementById("status-filter").addEventListener("change", updateDashboard);
+    document.getElementById("refresh").addEventListener("click", event => {
+      event.preventDefault();
+      loadData();
+    });
+    window.addEventListener("resize", () => {
+      if (!document.getElementById("content").hidden) updateDashboard();
+    });
+    loadData();
+  </script>
 </body>
 </html>
