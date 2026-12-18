@@ -297,6 +297,7 @@
       font-weight: 800;
       text-align: center;
     }
+    .loading[hidden] { display: none; }
     .loading-panel { width: min(480px, calc(100% - 40px)); }
     .loading-orbit {
       position: relative;
@@ -694,6 +695,8 @@
     function populateFilters() {
       const cityFilter = document.getElementById("city-filter");
       const statusFilter = document.getElementById("status-filter");
+      cityFilter.replaceChildren(new Option("Todas las poblaciones", "Todas"));
+      statusFilter.replaceChildren(new Option("Todas las situaciones", "Todas"));
       [...new Set(records.map(item => item.Población).filter(Boolean))].sort().forEach(city => {
         cityFilter.add(new Option(city, city));
       });
@@ -706,11 +709,13 @@
       const loading = document.getElementById("loading");
       const content = document.getElementById("content");
       const error = document.getElementById("error");
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
       loading.hidden = false;
       content.hidden = true;
       error.style.display = "none";
       try {
-        const response = await fetch(CSV_URL, { cache: "no-store" });
+        const response = await fetch(CSV_URL, { cache: "no-store", signal: controller.signal });
         if (!response.ok) throw new Error(`No se pudo cargar el archivo (${response.status})`);
         const parsed = parseCSV(await response.text());
         if (!parsed.length) throw new Error("El archivo no contiene registros");
@@ -723,13 +728,23 @@
           situation: row["Situación laboral"]
         }));
         populateFilters();
-        loading.hidden = true;
         content.hidden = false;
         updateDashboard();
       } catch (err) {
-        loading.hidden = true;
-        error.textContent = `No se pudieron cargar los datos: ${err.message}`;
+        const message = err.name === "AbortError"
+          ? "La conexión tardó demasiado. Comprueba tu conexión e inténtalo de nuevo."
+          : `No se pudieron cargar los datos: ${err.message}`;
+        error.replaceChildren(document.createTextNode(message + " "));
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "button button-primary";
+        retry.textContent = "Reintentar";
+        retry.addEventListener("click", loadData, { once: true });
+        error.append(retry);
         error.style.display = "block";
+      } finally {
+        window.clearTimeout(timeout);
+        loading.hidden = true;
       }
     }
 
